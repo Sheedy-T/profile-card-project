@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - Shedrack Tabansi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <article class="profile-card">
+
+        <nav class="main-nav">
+            <a href="index.html">Profile</a>
+            <a href="about.html">About Me</a>
+            <a href="contact.html" class="active" aria-current="page">Contact</a>
+        </nav>
+
+        <header class="page-header">
+            <h2 class="user-name">Contact Me</h2>
+            <p>I'd love to hear from you. Please fill out the form below.</p>
+        </header>
+
+        <div id="form-success-container" style="display: none;">
+            <p data-testid="test-contact-success" class="form-success">
+                Thank you for your message! I'll get back to you soon.
+            </p>
+        </div>
+
+        <form data-testid="test-contact-form" class="contact-form" id="contact-form" novalidate>
+            
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" data-testid="test-contact-name" required aria-describedby="test-contact-error-name">
+                <span id="test-contact-error-name" class="form-error" data-testid="test-contact-error-name" aria-live="polite"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" data-testid="test-contact-email" required aria-describedby="test-contact-error-email">
+                <span id="test-contact-error-email" class="form-error" data-testid="test-contact-error-email" aria-live="polite"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" data-testid="test-contact-subject" required aria-describedby="test-contact-error-subject">
+                <span id="test-contact-error-subject" class="form-error" data-testid="test-contact-error-subject" aria-live="polite"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" data-testid="test-contact-message" rows="5" required minlength="10" aria-describedby="test-contact-error-message"></textarea>
+                <span id="test-contact-error-message" class="form-error" data-testid="test-contact-error-message" aria-live="polite"></span>
+            </div>
+            
+            <div>
+                <button data-testid="test-contact-submit" type="submit" class="form-submit-btn">Send Message</button>
+            </div>
+        </form>
+
+    </article>
+    
+    <script>
+        /*
+        -----------------------------------------------------
+        VANILLA JAVASCRIPT (for contact.html only)
+        -----------------------------------------------------
+        */
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contact-form');
+            if (!form) return;
+
+            // Form fields
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const subject = document.getElementById('subject');
+            const message = document.getElementById('message');
+            
+            // Error elements
+            const nameError = document.getElementById('test-contact-error-name');
+            const emailError = document.getElementById('test-contact-error-email');
+            const subjectError = document.getElementById('test-contact-error-subject');
+            const messageError = document.getElementById('test-contact-error-message');
+            
+            // Success container
+            const successContainer = document.getElementById('form-success-container');
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            function showError(input, errorEl, message) {
+                errorEl.textContent = message;
+                input.setAttribute('aria-invalid', 'true');
+            }
+
+            function clearError(input, errorEl) {
+                errorEl.textContent = '';
+                input.setAttribute('aria-invalid', 'false');
+            }
+
+            function validateForm() {
+                let isValid = true;
+                
+                // 1. Name validation
+                if (name.value.trim() === '') {
+                    showError(name, nameError, 'Full name is required.');
+                    isValid = false;
+                } else {
+                    clearError(name, nameError);
+                }
+
+                // 2. Email validation
+                if (email.value.trim() === '') {
+                    showError(email, emailError, 'Email is required.');
+                    isValid = false;
+                } else if (!emailRegex.test(email.value.trim())) {
+                    showError(email, emailError, 'Please enter a valid email (e.g., name@example.com).');
+                    isValid = false;
+                } else {
+                    clearError(email, emailError);
+                }
+
+                // 3. Subject validation
+                if (subject.value.trim() === '') {
+                    showError(subject, subjectError, 'Subject is required.');
+                    isValid = false;
+                } else {
+                    clearError(subject, subjectError);
+                }
+
+                // 4. Message validation
+                const messageVal = message.value.trim();
+                if (messageVal === '') {
+                    showError(message, messageError, 'Message is required.');
+                    isValid = false;
+                } else if (messageVal.length < 10) {
+                    showError(message, messageError, 'Message must be at least 10 characters long.');
+                    isValid = false;
+                } else {
+                    clearError(message, messageError);
+                }
+                
+                return isValid;
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Stop default form submission
+                
+                if (validateForm()) {
+                    // On success:
+                    // 1. Hide the form
+                    form.style.display = 'none';
+                    // 2. Show the success message
+                    successContainer.style.display = 'block';
+                    
+                    // 3. Focus the success message for screen readers
+                    successContainer.setAttribute('tabindex', '-1');
+                    successContainer.focus();
+                } else {
+                    // Focus the first invalid field for accessibility
+                    const firstInvalid = form.querySelector('[aria-invalid="true"]');
+                    if (firstInvalid) {
+                        firstInvalid.focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

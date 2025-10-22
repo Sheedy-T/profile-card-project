@@ -1,0 +1,349 @@
+/*
+-----------------------------------------------------
+CSS STYLES
+-----------------------------------------------------
+*/
+:root {
+    --primary-color: #1a73e8; /* Blue */
+    --accent-color: #fbbc05; /* Yellow */
+    --text-dark: #202124;
+    --text-medium: #5f6368;
+    --bg-light: #f1f3f4;
+    --card-bg: #ffffff;
+    --border-radius: 12px;
+    --error-red: #d93025;
+    --success-green: #1e8e3e;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 1. Root Container Styling */
+.profile-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+    max-width: 800px;
+    width: 100%;
+    padding: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* 1b. Main Navigation */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-medium);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+.main-nav a:hover {
+    background-color: var(--bg-light);
+    color: var(--primary-color);
+}
+.main-nav a.active {
+    color: var(--primary-color);
+    background-color: rgba(26, 115, 232, 0.1);
+    font-weight: 700;
+}
+
+/* 2. Header and Main Content Layout (Desktop) */
+.header-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+/* Layout for Mobile (stacking) */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .main-nav {
+        gap: 10px;
+    }
+}
+
+/* 3. Avatar */
+.avatar-container {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.2);
+}
+
+.time-display {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--text-medium);
+}
+
+.time-value {
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+}
+
+/* 4. Text Content */
+.text-content {
+    flex-grow: 1;
+}
+
+.user-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 5px 0;
+}
+
+.user-bio {
+    font-size: 1rem;
+    color: var(--text-medium);
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* General Page Header (for Contact/About) */
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.page-header .user-name { /* Re-use user-name style for page titles */
+    margin-bottom: 10px;
+}
+.page-header p {
+    font-size: 1.1rem;
+    color: var(--text-medium);
+    margin: 0;
+}
+
+
+/* 5. Section Titles & Social Links */
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 10px;
+}
+/* Re-style old selectors to use the new class */
+.social-nav h3, .list-section h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 10px;
+}
+
+.social-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+    border: 1px solid transparent;
+}
+
+.social-links a:hover {
+    background-color: var(--bg-light);
+    color: var(--primary-color);
+}
+
+/* Accessibility focus state */
+.social-links a:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--bg-light);
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+/* 6. Hobbies and Dislikes Grid */
+.bottom-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 20px;
+}
+
+@media (min-width: 769px) {
+    .bottom-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.list-container {
+    padding: 15px;
+    background-color: #fcfcfc;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.hobbies-list, .dislikes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.8;
+    color: var(--text-dark);
+}
+
+.hobbies-list li::before, .dislikes-list li::before {
+    content: "•";
+    color: var(--accent-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* 7. Contact Form Styles */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+.form-group input,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+.form-error {
+    color: var(--error-red);
+    font-size: 0.875rem;
+    margin-top: 5px;
+    display: block; /* Ensures space is held */
+    min-height: 1em;
+}
+.form-submit-btn {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    width: 100%;
+}
+.form-submit-btn:hover {
+    background-color: #185abc;
+    transform: translateY(-1px);
+}
+.form-submit-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.form-success {
+    color: var(--success-green);
+    background-color: #e6f4ea;
+    border: 1px solid var(--success-green);
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* 8. About Me Page Styles */
+.about-section {
+    margin-bottom: 25px;
+}
+.about-section h2 {
+    /* Use the existing .section-title style */
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 10px;
+}
+.about-section p, .about-section ul {
+    color: var(--text-dark);
+    line-height: 1.7;
+    padding-left: 15px; /* Indent content under heading */
+    margin: 0.5em 0;
+}
+.about-section ul {
+    list-style-type: disc;
+    padding-left: 35px; /* Further indent for list */
+}
